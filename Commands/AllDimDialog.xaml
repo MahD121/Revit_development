@@ -1,0 +1,32 @@
+﻿<Window x:Class="BIM2Print.AllElementsDimensionInputDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Enter Dimensions" Height="600" Width="300">
+    <Grid>
+        <StackPanel Margin="10">
+            <TextBlock Text="Wall Thickness (cm):" Margin="0,0,0,10"/>
+            <TextBox Name="WallThicknessTextBox" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Column Width (cm):" Margin="0,0,0,10"/>
+            <TextBox Name="ColumnWidthTextBox" Margin="0,0,0,10"/>
+            <TextBlock Text="Column Depth (cm):" Margin="0,0,0,10"/>
+            <TextBox Name="ColumnDepthTextBox" Margin="0,0,0,10"/>
+            <TextBlock Text="Column Diameter (cm):" Margin="0,0,0,10"/>
+            <TextBox Name="ColumnDiameterTextBox" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Foundation Slab Thickness (cm):" Margin="0,0,0,10"/>
+            <TextBox Name="FoundationSlabThicknessTextBox" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Roof Thickness (cm):" Margin="0,0,0,10"/>
+            <TextBox Name="RoofThicknessTextBox" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Floor Thickness (cm):" Margin="0,0,0,10"/>
+            <TextBox Name="FloorThicknessTextBox" Margin="0,0,0,10"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="OK" Width="75" Margin="5" Click="OkButton_Click"/>
+                <Button Content="Cancel" Width="75" Margin="5" Click="CancelButton_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

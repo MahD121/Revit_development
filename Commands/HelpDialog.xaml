@@ -1,0 +1,27 @@
+﻿<Window x:Class="BIM2Print.HelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Help" Height="180" Width="500" WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Tutorial and Support" FontWeight="Bold" FontSize="16" Margin="0,0,0,10"/>
+
+        <StackPanel Grid.Row="1">
+            <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                For more information, please visit the following links:
+            </TextBlock>
+            
+            <TextBlock TextWrapping="Wrap">
+                <Hyperlink NavigateUri="https://confluence.strabag.io/bim2print/bim2print-130752596.html" RequestNavigate="Hyperlink_RequestNavigate">
+                    Printify tutorial
+                </Hyperlink>
+            </TextBlock>
+            <Button Content="Close" Width="75" HorizontalAlignment="Right" Margin="0,10,0,0" Click="CloseButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

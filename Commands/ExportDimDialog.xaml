@@ -1,0 +1,50 @@
+﻿<UserControl x:Class="BIM2Print.ExportOptionsControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="400">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Label Grid.Row="0" Grid.Column="0" Content="Format" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal">
+            <RadioButton Content="Binary" IsChecked="True" Margin="0,0,10,0" Checked="BinaryRadioButton_Checked"/>
+            <RadioButton Content="ASCII" Checked="AsciiRadioButton_Checked"/>
+        </StackPanel>
+
+        <Label Grid.Row="1" Grid.Column="0" Content="Resolution" VerticalAlignment="Center" Margin="0,10,10,0"/>
+        <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
+            <RadioButton Content="Coarse" Margin="0,10,10,0" Checked="CoarseRadioButton_Checked"/>
+            <RadioButton Content="Medium" IsChecked="True" Margin="0,10,10,0" Checked="MediumRadioButton_Checked"/>
+            <RadioButton Content="Fine" Margin="0,10,10,0" Checked="FineRadioButton_Checked"/>
+        </StackPanel>
+
+        <Label Grid.Row="2" Grid.Column="0" Content="Units" VerticalAlignment="Center" Margin="0,10,10,0"/>
+        <ComboBox Grid.Row="2" Grid.Column="1" Margin="0,10,0,0" SelectionChanged="UnitsComboBox_SelectionChanged">
+            <ComboBoxItem>Meters and centimeters</ComboBoxItem>
+            <ComboBoxItem>Millimeters</ComboBoxItem>
+            <ComboBoxItem>Inches</ComboBoxItem>
+        </ComboBox>
+
+        <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+            <Button Content="OK" Width="100" Margin="10,0,10,0" Click="OkButton_Click"/>
+            <Button Content="Cancel" Width="100" Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
+
+    
+    
