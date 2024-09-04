@@ -1,0 +1,19 @@
+﻿<Window x:Class="BIM2Print.PopupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Welcome" Height="200" Width="400">
+    <Grid Margin="10">
+        <StackPanel>
+            <TextBlock Text="Dear Printify user," Margin="0,0,0,10"/>
+            <TextBlock Text="Attention! Please ensure that you use a copy of your Revit model. Otherwise you will change the central BIM model.
+                       (Achtung! Bitte stellen Sie sicher, dass Sie eine Kopie Ihres Revit-Modells verwenden. Andernfalls verändern Sie das zentrale BIM-Modell.)
+                       " TextWrapping="Wrap" Margin="0,0,0,10"/>
+            <CheckBox Name="DoNotShowCheckBox" Content="Don't show me again" Margin="0,0,0,10"/>
+            <Button Content="OK" Width="100" HorizontalAlignment="Right" Click="OkButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
+    
+    
+    
+ 
