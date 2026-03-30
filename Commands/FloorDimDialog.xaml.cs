@@ -1,6 +1,6 @@
-﻿using System.Windows;
+using System.Windows;
 
-namespace BIM2Print
+namespace ReBIM121
 {
     public partial class FloorDimensionInputDialog : Window
     {
@@ -21,7 +21,8 @@ namespace BIM2Print
             }
             else
             {
-                MessageBox.Show("Invalid thickness value entered.", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Please enter a valid numeric thickness value.",
+                                "Invalid Input", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
 

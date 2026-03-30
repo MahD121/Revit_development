@@ -1,19 +1,93 @@
-﻿<Window x:Class="BIM2Print.PopupWindow"
+<Window x:Class="ReBIM121.PopupWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Welcome" Height="200" Width="400">
-    <Grid Margin="10">
+        Title="Re-BIM 121 · Welcome"
+        SizeToContent="Height" Width="440"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="MintPrimary" Color="#2EC4B6"/>
+        <SolidColorBrush x:Key="NavyDark"    Color="#1A3C5E"/>
+        <SolidColorBrush x:Key="MintLight"   Color="#E6F9F7"/>
+        <SolidColorBrush x:Key="MintBorder"  Color="#A8DEDD"/>
+        <SolidColorBrush x:Key="WarnBg"      Color="#FFF8E1"/>
+        <SolidColorBrush x:Key="WarnBorder"  Color="#FFD54F"/>
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background"      Value="#2EC4B6"/>
+            <Setter Property="Foreground"      Value="White"/>
+            <Setter Property="FontWeight"      Value="SemiBold"/>
+            <Setter Property="Padding"         Value="18,7"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor"          Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#25A99D"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="#F4FFFE" Padding="18">
         <StackPanel>
-            <TextBlock Text="Dear Printify user," Margin="0,0,0,10"/>
-            <TextBlock Text="Attention! Please ensure that you use a copy of your Revit model. Otherwise you will change the central BIM model.
-                       (Achtung! Bitte stellen Sie sicher, dass Sie eine Kopie Ihres Revit-Modells verwenden. Andernfalls verändern Sie das zentrale BIM-Modell.)
-                       " TextWrapping="Wrap" Margin="0,0,0,10"/>
-            <CheckBox Name="DoNotShowCheckBox" Content="Don't show me again" Margin="0,0,0,10"/>
-            <Button Content="OK" Width="100" HorizontalAlignment="Right" Click="OkButton_Click"/>
+
+            <!-- Header -->
+            <TextBlock Text="Re-BIM 121  |  Printables"
+                       FontSize="16" FontWeight="Bold"
+                       Foreground="{StaticResource NavyDark}" Margin="0,0,0,2"/>
+            <TextBlock Text="3D Print Optimizer for Autodesk Revit 2025  —  by Mohammad Mahdi Jafari"
+                       FontSize="10" Foreground="{StaticResource MintPrimary}"
+                       TextWrapping="Wrap" Margin="0,0,0,10"/>
+            <Separator Background="{StaticResource MintBorder}" Margin="0,0,0,12"/>
+
+            <!-- Safety warning -->
+            <Border Background="{StaticResource WarnBg}"
+                    BorderBrush="{StaticResource WarnBorder}"
+                    BorderThickness="1" CornerRadius="4"
+                    Padding="12,10" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock FontWeight="Bold" FontSize="12" Foreground="#795548"
+                               Text="⚠  Important — Please read before continuing"
+                               Margin="0,0,0,6"/>
+                    <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#4E342E">
+                        This plugin modifies Revit element dimensions directly in your model.
+                        <LineBreak/><LineBreak/>
+                        <Run FontWeight="Bold">Always work on a local copy of your Revit project.</Run>
+                        Do NOT run this tool on a shared or central BIM model, as changes
+                        will affect all team members and cannot be easily reversed.
+                        <LineBreak/><LineBreak/>
+                        <Run FontStyle="Italic">
+                            Bitte stellen Sie sicher, dass Sie mit einer lokalen Kopie Ihres
+                            Revit-Projekts arbeiten. Führen Sie dieses Tool NICHT an einem
+                            freigegebenen oder zentralen BIM-Modell aus.
+                        </Run>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <!-- Don't show again -->
+            <CheckBox Name="DoNotShowCheckBox"
+                      Content="Don't show this message again"
+                      Foreground="#1A2B3C"
+                      Margin="0,0,0,12"/>
+
+            <!-- OK button -->
+            <Button Content="I understand — Continue"
+                    Width="200" HorizontalAlignment="Right"
+                    Style="{StaticResource PrimaryButton}"
+                    Click="OkButton_Click"/>
+
         </StackPanel>
-    </Grid>
+    </Border>
 </Window>
-    
-    
-    
- 

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Re-BIM 121 | Printables
+    3D Print Optimizer for Autodesk Revit 2025
+    Developer: Mohammad Mahdi Jafari  |  https://mahdijafari.com
+    Version:   2.0.0.0
+-->
+<RevitAddIns>
+
+    <AddIn Type="Command">
+        <Name>Re-BIM 121 – All Elements</Name>
+        <FullClassName>ReBIM121.ClickToThickAll</FullClassName>
+        <Description>Batch-resize walls, floors, roofs, columns and foundations for 3D printing</Description>
+        <VisibilityMode>AlwaysVisible</VisibilityMode>
+        <Assembly>ReBIM121.dll</Assembly>
+        <AddInId>E7CAC7CC-933E-4EAC-A19E-C4377CD034CD</AddInId>
+        <VendorId>Mahdi</VendorId>
+        <VendorDescription>Mohammad Mahdi Jafari — mahdijafari.com</VendorDescription>
+    </AddIn>
+
+    <AddIn Type="Command">
+        <Name>Re-BIM 121 – Wall</Name>
+        <FullClassName>ReBIM121.ClickToThickWall</FullClassName>
+        <Description>Resize selected wall to a printable thickness</Description>
+        <VisibilityMode>AlwaysVisible</VisibilityMode>
+        <Assembly>ReBIM121.dll</Assembly>
+        <AddInId>F25DFE3E-F22A-454B-B100-3406C2BCAFB3</AddInId>
+        <VendorId>Mahdi</VendorId>
+        <VendorDescription>Mohammad Mahdi Jafari — mahdijafari.com</VendorDescription>
+    </AddIn>
+
+    <AddIn Type="Command">
+        <Name>Re-BIM 121 – Location Line</Name>
+        <FullClassName>ReBIM121.LocationLine</FullClassName>
+        <Description>Set wall location line to Finish Face Exterior</Description>
+        <VisibilityMode>AlwaysVisible</VisibilityMode>
+        <Assembly>ReBIM121.dll</Assembly>
+        <AddInId>39780314-8BDD-456C-AE22-3189B6A392F2</AddInId>
+        <VendorId>Mahdi</VendorId>
+        <VendorDescription>Mohammad Mahdi Jafari — mahdijafari.com</VendorDescription>
+    </AddIn>
+
+    <AddIn Type="Command">
+        <Name>Re-BIM 121 – Floor</Name>
+        <FullClassName>ReBIM121.ClickToThickFloor</FullClassName>
+        <Description>Resize selected floor slab to a printable thickness</Description>
+        <VisibilityMode>AlwaysVisible</VisibilityMode>
+        <Assembly>ReBIM121.dll</Assembly>
+        <AddInId>5B110C6D-B5D8-45C2-808E-FC799BBDCA77</AddInId>
+        <VendorId>Mahdi</VendorId>
+        <VendorDescription>Mohammad Mahdi Jafari — mahdijafari.com</VendorDescription>
+    </AddIn>
+
+    <AddIn Type="Command">
+        <Name>Re-BIM 121 – Roof</Name>
+        <FullClassName>ReBIM121.ClickToThickRoof</FullClassName>
+        <Description>Resize selected roof to a printable thickness</Description>
+        <VisibilityMode>AlwaysVisible</VisibilityMode>
+        <Assembly>ReBIM121.dll</Assembly>
+        <AddInId>DDC26368-92AE-4E8A-ABC9-82BD32C9771F</AddInId>
+        <VendorId>Mahdi</VendorId>
+        <VendorDescription>Mohammad Mahdi Jafari — mahdijafari.com</VendorDescription>
+    </AddIn>
+
+    <AddIn Type="Command">
+        <Name>Re-BIM 121 – Column</Name>
+        <FullClassName>ReBIM121.ClickToThickColumn</FullClassName>
+        <Description>Resize selected column dimensions for 3D printing</Description>
+        <VisibilityMode>AlwaysVisible</VisibilityMode>
+        <Assembly>ReBIM121.dll</Assembly>
+        <AddInId>E2F1419E-E853-46E0-9CAF-8ACD1789B266</AddInId>
+        <VendorId>Mahdi</VendorId>
+        <VendorDescription>Mohammad Mahdi Jafari — mahdijafari.com</VendorDescription>
+    </AddIn>
+
+    <AddIn Type="Command">
+        <Name>Re-BIM 121 – Foundation Slab</Name>
+        <FullClassName>ReBIM121.ClickToThickFoundationSlab</FullClassName>
+        <Description>Resize selected foundation slab to a printable thickness</Description>
+        <VisibilityMode>AlwaysVisible</VisibilityMode>
+        <Assembly>ReBIM121.dll</Assembly>
+        <AddInId>C71D9849-604F-4C0A-AE92-EDB35C46846B</AddInId>
+        <VendorId>Mahdi</VendorId>
+        <VendorDescription>Mohammad Mahdi Jafari — mahdijafari.com</VendorDescription>
+    </AddIn>
+
+    <AddIn Type="Command">
+        <Name>Re-BIM 121 – Export STL</Name>
+        <FullClassName>ReBIM121.ExportToSTL</FullClassName>
+        <Description>Export active Revit view/selection to STL with printer profiles and print scale</Description>
+        <VisibilityMode>AlwaysVisible</VisibilityMode>
+        <Assembly>ReBIM121.dll</Assembly>
+        <AddInId>81087A9C-80EE-4D2F-BA05-67937EC9D2C3</AddInId>
+        <VendorId>Mahdi</VendorId>
+        <VendorDescription>Mohammad Mahdi Jafari — mahdijafari.com</VendorDescription>
+    </AddIn>
+
+    <AddIn Type="Command">
+        <Name>Re-BIM 121 – Help</Name>
+        <FullClassName>ReBIM121.HelpButton</FullClassName>
+        <Description>Open Re-BIM 121 Printables documentation at mahdijafari.com</Description>
+        <VisibilityMode>AlwaysVisible</VisibilityMode>
+        <Assembly>ReBIM121.dll</Assembly>
+        <AddInId>DFE212CB-1635-4D02-A9A4-A51EB0AF465E</AddInId>
+        <VendorId>Mahdi</VendorId>
+        <VendorDescription>Mohammad Mahdi Jafari — mahdijafari.com</VendorDescription>
+    </AddIn>
+
+    <AddIn Type="Application">
+        <Name>Re-BIM 121 Printables</Name>
+        <Assembly>ReBIM121.dll</Assembly>
+        <AddInId>6C42199E-64A1-45A3-988A-28918B5909F5</AddInId>
+        <FullClassName>ReBIM121.App</FullClassName>
+        <VendorId>Mahdi</VendorId>
+        <VendorDescription>Mohammad Mahdi Jafari — mahdijafari.com</VendorDescription>
+    </AddIn>
+
+</RevitAddIns>

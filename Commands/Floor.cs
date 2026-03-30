@@ -4,7 +4,7 @@ using Autodesk.Revit.UI;
 using System;
 using System.Linq;
 
-namespace BIM2Print
+namespace ReBIM121
 {
     [Transaction(TransactionMode.Manual)]
     public class ClickToThickFloor : IExternalCommand

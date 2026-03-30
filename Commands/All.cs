@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace BIM2Print
+namespace ReBIM121
 {
     [Transaction(TransactionMode.Manual)]
     public class ClickToThickAll : IExternalCommand

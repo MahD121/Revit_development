@@ -1,6 +1,6 @@
-﻿using System.Windows;
+using System.Windows;
 
-namespace BIM2Print
+namespace ReBIM121
 {
     public partial class PopupWindow : Window
     {

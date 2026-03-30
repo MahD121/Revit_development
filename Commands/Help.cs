@@ -3,7 +3,7 @@ using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using System;
 
-namespace BIM2Print
+namespace ReBIM121
 {
     [Transaction(TransactionMode.Manual)]
     public class HelpButton : IExternalCommand

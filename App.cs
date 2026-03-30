@@ -1,12 +1,17 @@
-﻿using Autodesk.Revit.UI;
+using Autodesk.Revit.UI;
 using System;
 using System.IO;
 using System.Reflection;
 using System.Windows.Media.Imaging;
 using System.Windows;
 
-namespace BIM2Print
+namespace ReBIM121
 {
+    /// <summary>
+    /// Re-BIM 121 | Printables
+    /// Revit 2025 Add-In — Mohammad Mahdi Jafari
+    /// https://mahdijafari.com
+    /// </summary>
     class App : IExternalApplication
     {
         public Result OnShutdown(UIControlledApplication application)
@@ -30,79 +35,77 @@ namespace BIM2Print
                 }
             }
 
-            // Create Ribbon Tab here
-            application.CreateRibbonTab("Printify");
+            // Create Ribbon Tab
+            application.CreateRibbonTab("Printables");
 
-            // Creating the buttons here
             string path = Assembly.GetExecutingAssembly().Location;
 
-            PushButtonData button1 = new PushButtonData("Location Line", "Location Line", path, "BIM2Print.LocationLine")
+            // ── Button definitions ──────────────────────────────────────────────
+            PushButtonData button1 = new PushButtonData("Location Line", "Location\nLine", path, "ReBIM121.LocationLine")
             {
-                ToolTip = "Adjust the location line of the selected Wall."
+                ToolTip = "Set selected wall location line to Finish Face Exterior for accurate 3D printing alignment."
             };
-            PushButtonData button2 = new PushButtonData("All", "All", path, "BIM2Print.ClickToThickAll")
+            PushButtonData button2 = new PushButtonData("All", "All\nElements", path, "ReBIM121.ClickToThickAll")
             {
-                ToolTip = "Change the thickness of several elements all at once."
+                ToolTip = "Batch-resize multiple element types (walls, floors, columns, roofs, foundations) for optimal 3D print dimensions."
             };
-            PushButtonData button3 = new PushButtonData("Wall", "Wall", path, "BIM2Print.ClickToThickWall")
+            PushButtonData button3 = new PushButtonData("Wall", "Wall", path, "ReBIM121.ClickToThickWall")
             {
-                ToolTip = "Resize the selected Wall."
+                ToolTip = "Resize the selected wall to a printable thickness."
             };
-            PushButtonData button4 = new PushButtonData("Floor Slab", "Floor Slab", path, "BIM2Print.ClickToThickFloor")
+            PushButtonData button4 = new PushButtonData("Floor Slab", "Floor\nSlab", path, "ReBIM121.ClickToThickFloor")
             {
-                ToolTip = "Resize the selected Floor Slab."
+                ToolTip = "Resize the selected floor slab to a printable thickness."
             };
-            PushButtonData button5 = new PushButtonData("Roof", "Roof", path, "BIM2Print.ClickToThickRoof")
+            PushButtonData button5 = new PushButtonData("Roof", "Roof", path, "ReBIM121.ClickToThickRoof")
             {
-                ToolTip = "Resize the selected roof."
+                ToolTip = "Resize the selected roof to a printable thickness."
             };
-            PushButtonData button6 = new PushButtonData("Column", "Column", path, "BIM2Print.ClickToThickColumn")
+            PushButtonData button6 = new PushButtonData("Column", "Column", path, "ReBIM121.ClickToThickColumn")
             {
-                ToolTip = "Resize the selected column type."
+                ToolTip = "Resize the selected column (rectangular or circular) to printable dimensions."
             };
-            PushButtonData button7 = new PushButtonData("Foundation Slab", "Foundation Slab", path, "BIM2Print.ClickToThickFoundationSlab")
+            PushButtonData button7 = new PushButtonData("Foundation Slab", "Foundation\nSlab", path, "ReBIM121.ClickToThickFoundationSlab")
             {
-                ToolTip = "Resize the selected foundation slab."
+                ToolTip = "Resize the selected foundation slab to a printable thickness."
             };
-            PushButtonData button8 = new PushButtonData("Help", "Help", path, "BIM2Print.HelpButton")
+            PushButtonData button8 = new PushButtonData("Export STL", "Export\nSTL", path, "ReBIM121.ExportToSTL")
             {
-                ToolTip = "Direct access to the Tutorial and Support."
+                ToolTip = "Export the current view or selected elements to an STL file for 3D printing. " +
+                          "Supports printer-specific profiles, print scale, Binary/ASCII format, and resolution settings."
+            };
+            PushButtonData button9 = new PushButtonData("Help", "Help", path, "ReBIM121.HelpButton")
+            {
+                ToolTip = "Open Re-BIM 121 Printables documentation and support at mahdijafari.com."
             };
 
-            // Add more button data as needed
+            // ── Create Ribbon Panel ─────────────────────────────────────────────
+            RibbonPanel panel = application.CreateRibbonPanel("Printables",
+                "Re-BIM 121 | 3D Print Optimizer");
 
-
-            // Create the panel here
-            RibbonPanel panel = application.CreateRibbonPanel("Printify", "S" +
-                "caling Revit elements for 3D Printing");
-
-            // Load images from resources here
+            // ── Load icons from embedded resources ──────────────────────────────
             System.Resources.ResourceManager rm = Properties.Resources.ResourceManager;
-            System.Drawing.Bitmap bitmap1 = (System.Drawing.Bitmap)rm.GetObject("LocationLine");
-            System.Drawing.Bitmap bitmap2 = (System.Drawing.Bitmap)rm.GetObject("BIM2Print_Icons_32x32_ClicktoThick_All");
-            System.Drawing.Bitmap bitmap3 = (System.Drawing.Bitmap)rm.GetObject("BIM2Print_Icons_32x32_ClicktoThick_Wall");
-            System.Drawing.Bitmap bitmap4 = (System.Drawing.Bitmap)rm.GetObject("BIM2Print_Icons_32x32_ClicktoThick_Floor");
-            System.Drawing.Bitmap bitmap5 = (System.Drawing.Bitmap)rm.GetObject("BIM2Print_Icons_32x32_ClicktoThick_Roof");
-            System.Drawing.Bitmap bitmap6 = (System.Drawing.Bitmap)rm.GetObject("BIM2Print_Icons_32x32_ClicktoThick_Column");
-            System.Drawing.Bitmap bitmap7 = (System.Drawing.Bitmap)rm.GetObject("BIM2Print_Icons_32x32_ClicktoThick_Foundation_Slab");
-            System.Drawing.Bitmap bitmap8 = (System.Drawing.Bitmap)rm.GetObject("BIM2Print_Icons_32x32_HelpButton");
 
-            // Add more bitmaps as needed
+            System.Drawing.Bitmap bmp_LocationLine     = (System.Drawing.Bitmap)rm.GetObject("LocationLine");
+            System.Drawing.Bitmap bmp_All              = (System.Drawing.Bitmap)rm.GetObject("BIM2Print_Icons_32x32_ClicktoThick_All");
+            System.Drawing.Bitmap bmp_Wall             = (System.Drawing.Bitmap)rm.GetObject("BIM2Print_Icons_32x32_ClicktoThick_Wall");
+            System.Drawing.Bitmap bmp_Floor            = (System.Drawing.Bitmap)rm.GetObject("BIM2Print_Icons_32x32_ClicktoThick_Floor");
+            System.Drawing.Bitmap bmp_Roof             = (System.Drawing.Bitmap)rm.GetObject("BIM2Print_Icons_32x32_ClicktoThick_Roof");
+            System.Drawing.Bitmap bmp_Column           = (System.Drawing.Bitmap)rm.GetObject("BIM2Print_Icons_32x32_ClicktoThick_Column");
+            System.Drawing.Bitmap bmp_Foundation       = (System.Drawing.Bitmap)rm.GetObject("BIM2Print_Icons_32x32_ClicktoThick_Foundation_Slab");
+            System.Drawing.Bitmap bmp_Help             = (System.Drawing.Bitmap)rm.GetObject("BIM2Print_Icons_32x32_HelpButton");
 
+            // ── Convert bitmaps ─────────────────────────────────────────────────
+            BitmapImage img_LocationLine  = ConvertBitmapToBitmapImage(bmp_LocationLine);
+            BitmapImage img_All           = ConvertBitmapToBitmapImage(bmp_All);
+            BitmapImage img_Wall          = ConvertBitmapToBitmapImage(bmp_Wall);
+            BitmapImage img_Floor         = ConvertBitmapToBitmapImage(bmp_Floor);
+            BitmapImage img_Roof          = ConvertBitmapToBitmapImage(bmp_Roof);
+            BitmapImage img_Column        = ConvertBitmapToBitmapImage(bmp_Column);
+            BitmapImage img_Foundation    = ConvertBitmapToBitmapImage(bmp_Foundation);
+            BitmapImage img_Help          = ConvertBitmapToBitmapImage(bmp_Help);
 
-            // Convert System.Drawing.Bitmap to BitmapImage
-            BitmapImage LocationLine, BIM2Print_Icons_32x32_ClicktoThick_All, BIM2Print_Icons_32x32_ClicktoThick_Wall, BIM2Print_Icons_32x32_ClicktoThick_Floor, BIM2Print_Icons_32x32_ClicktoThick_Roof, BIM2Print_Icons_32x32_ClicktoThick_Column, BIM2Print_Icons_32x32_ClicktoThick_Foundation_Slab, BIM2Print_Icons_32x32_HelpButton;
-
-            LocationLine = ConvertBitmapToBitmapImage(bitmap1);
-            BIM2Print_Icons_32x32_ClicktoThick_All = ConvertBitmapToBitmapImage(bitmap2);
-            BIM2Print_Icons_32x32_ClicktoThick_Wall = ConvertBitmapToBitmapImage(bitmap3);
-            BIM2Print_Icons_32x32_ClicktoThick_Floor = ConvertBitmapToBitmapImage(bitmap4);
-            BIM2Print_Icons_32x32_ClicktoThick_Roof = ConvertBitmapToBitmapImage(bitmap5);
-            BIM2Print_Icons_32x32_ClicktoThick_Column = ConvertBitmapToBitmapImage(bitmap6);
-            BIM2Print_Icons_32x32_ClicktoThick_Foundation_Slab = ConvertBitmapToBitmapImage(bitmap7);
-            BIM2Print_Icons_32x32_HelpButton = ConvertBitmapToBitmapImage(bitmap8);
-
-            // Now you can use these BitmapImage instances for your buttons
+            // ── Add buttons to panel ────────────────────────────────────────────
             PushButton pushButton1 = panel.AddItem(button1) as PushButton;
             PushButton pushButton2 = panel.AddItem(button2) as PushButton;
             PushButton pushButton3 = panel.AddItem(button3) as PushButton;
@@ -110,22 +113,18 @@ namespace BIM2Print
             PushButton pushButton5 = panel.AddItem(button5) as PushButton;
             PushButton pushButton6 = panel.AddItem(button6) as PushButton;
             PushButton pushButton7 = panel.AddItem(button7) as PushButton;
-            PushButton pushButton8 = panel.AddItem(button8) as PushButton;
+            PushButton pushButton8 = panel.AddItem(button8) as PushButton;   // Export STL
+            PushButton pushButton9 = panel.AddItem(button9) as PushButton;   // Help
 
-            // Add more buttons as needed
-
-            pushButton1.LargeImage = LocationLine;
-            pushButton2.LargeImage = BIM2Print_Icons_32x32_ClicktoThick_All;
-            pushButton3.LargeImage = BIM2Print_Icons_32x32_ClicktoThick_Wall;
-            pushButton4.LargeImage = BIM2Print_Icons_32x32_ClicktoThick_Floor;
-            pushButton5.LargeImage = BIM2Print_Icons_32x32_ClicktoThick_Roof;
-            pushButton6.LargeImage = BIM2Print_Icons_32x32_ClicktoThick_Column;
-            pushButton7.LargeImage = BIM2Print_Icons_32x32_ClicktoThick_Foundation_Slab;
-            pushButton8.LargeImage = BIM2Print_Icons_32x32_HelpButton;
-
-
-
-            // Set images for more buttons as needed
+            pushButton1.LargeImage = img_LocationLine;
+            pushButton2.LargeImage = img_All;
+            pushButton3.LargeImage = img_Wall;
+            pushButton4.LargeImage = img_Floor;
+            pushButton5.LargeImage = img_Roof;
+            pushButton6.LargeImage = img_Column;
+            pushButton7.LargeImage = img_Foundation;
+            pushButton8.LargeImage = img_All;       // reuse All icon; replace with dedicated STL-export icon
+            pushButton9.LargeImage = img_Help;
 
             return Result.Succeeded;
         }

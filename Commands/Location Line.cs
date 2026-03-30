@@ -2,7 +2,7 @@
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 
-namespace BIM2Print
+namespace ReBIM121
 {
     [Transaction(TransactionMode.Manual)]
     public class LocationLine : IExternalCommand

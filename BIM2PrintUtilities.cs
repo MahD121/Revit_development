@@ -1,33 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace BIM2Print
+namespace ReBIM121
 {
-    class BIM2PrintUtilities
+    /// <summary>
+    /// General utility methods for Re-BIM 121 Printables.
+    /// </summary>
+    internal static class ReBIM121Utilities
     {
-        public static double smallest(double x, double y, double z)
+        /// <summary>Returns the smallest of three values.</summary>
+        public static double Smallest(double x, double y, double z)
         {
-            double min = x;
-
             if (x <= y)
-            {
-                if (x <= z)
-                    min = x;
-                else
-                    min = z;
-            }
-            else
-            {
-                if (y <= z)
-                    min = y;
-                else
-                    min = z;
-            }
-
-            return min;
+                return x <= z ? x : z;
+            return y <= z ? y : z;
         }
     }
 }

@@ -1,8 +1,8 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Navigation;
 
-namespace BIM2Print
+namespace ReBIM121
 {
     public partial class HelpWindow : Window
     {

@@ -1,32 +1,162 @@
-﻿<Window x:Class="BIM2Print.AllElementsDimensionInputDialog"
+<Window x:Class="ReBIM121.AllElementsDimensionInputDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Enter Dimensions" Height="600" Width="300">
-    <Grid>
-        <StackPanel Margin="10">
-            <TextBlock Text="Wall Thickness (cm):" Margin="0,0,0,10"/>
-            <TextBox Name="WallThicknessTextBox" Margin="0,0,0,10"/>
+        Title="Re-BIM 121 · Element Dimensions"
+        SizeToContent="Height" Width="380"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
 
-            <TextBlock Text="Column Width (cm):" Margin="0,0,0,10"/>
-            <TextBox Name="ColumnWidthTextBox" Margin="0,0,0,10"/>
-            <TextBlock Text="Column Depth (cm):" Margin="0,0,0,10"/>
-            <TextBox Name="ColumnDepthTextBox" Margin="0,0,0,10"/>
-            <TextBlock Text="Column Diameter (cm):" Margin="0,0,0,10"/>
-            <TextBox Name="ColumnDiameterTextBox" Margin="0,0,0,10"/>
+    <Window.Resources>
+        <SolidColorBrush x:Key="MintPrimary"   Color="#2EC4B6"/>
+        <SolidColorBrush x:Key="NavyDark"      Color="#1A3C5E"/>
+        <SolidColorBrush x:Key="MintLight"     Color="#E6F9F7"/>
+        <SolidColorBrush x:Key="MintBorder"    Color="#A8DEDD"/>
+        <SolidColorBrush x:Key="TextPrimary"   Color="#1A2B3C"/>
+        <SolidColorBrush x:Key="BgPage"        Color="#F4FFFE"/>
 
-            <TextBlock Text="Foundation Slab Thickness (cm):" Margin="0,0,0,10"/>
-            <TextBox Name="FoundationSlabThicknessTextBox" Margin="0,0,0,10"/>
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background"      Value="#2EC4B6"/>
+            <Setter Property="Foreground"      Value="White"/>
+            <Setter Property="FontWeight"      Value="SemiBold"/>
+            <Setter Property="Padding"         Value="16,6"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor"          Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#25A99D"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
-            <TextBlock Text="Roof Thickness (cm):" Margin="0,0,0,10"/>
-            <TextBox Name="RoofThicknessTextBox" Margin="0,0,0,10"/>
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background"      Value="#E2E2E2"/>
+            <Setter Property="Foreground"      Value="#333333"/>
+            <Setter Property="Padding"         Value="16,6"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor"          Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#C8C8C8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
-            <TextBlock Text="Floor Thickness (cm):" Margin="0,0,0,10"/>
-            <TextBox Name="FloorThicknessTextBox" Margin="0,0,0,10"/>
+        <Style x:Key="MintComboBox" TargetType="ComboBox">
+            <Setter Property="BorderBrush"     Value="#2EC4B6"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Padding"         Value="6,4"/>
+            <Setter Property="Foreground"      Value="#1A2B3C"/>
+            <Setter Property="Background"      Value="White"/>
+        </Style>
 
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="Foreground"  Value="#1A3C5E"/>
+            <Setter Property="FontSize"    Value="11"/>
+            <Setter Property="Margin"      Value="0,6,0,2"/>
+        </Style>
+
+        <Style x:Key="MintTextBox" TargetType="TextBox">
+            <Setter Property="BorderBrush"     Value="#A8DEDD"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Padding"         Value="6,5"/>
+            <Setter Property="Foreground"      Value="#1A2B3C"/>
+        </Style>
+
+        <Style x:Key="SectionHeader" TargetType="TextBlock">
+            <Setter Property="Foreground"  Value="#1A3C5E"/>
+            <Setter Property="FontWeight"  Value="SemiBold"/>
+            <Setter Property="FontSize"    Value="11"/>
+            <Setter Property="Margin"      Value="0,10,0,4"/>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="{StaticResource BgPage}" Padding="16">
+        <StackPanel>
+
+            <!-- Title -->
+            <TextBlock Text="Element Dimensions"
+                       FontSize="15" FontWeight="Bold"
+                       Foreground="{StaticResource NavyDark}" Margin="0,0,0,2"/>
+            <TextBlock Text="Re-BIM 121  ·  Printables"
+                       FontSize="10" Foreground="{StaticResource MintPrimary}"
+                       Margin="0,0,0,8"/>
+            <Separator Background="{StaticResource MintBorder}" Margin="0,0,0,8"/>
+
+            <!-- ── Printer Preset ─────────────────────────────────────────── -->
+            <TextBlock Text="Load Printer Preset (auto-fills recommended minimums)"
+                       Style="{StaticResource SectionHeader}"/>
+            <ComboBox Name="PresetComboBox"
+                      Style="{StaticResource MintComboBox}"
+                      SelectionChanged="PresetComboBox_SelectionChanged"/>
+
+            <Separator Background="{StaticResource MintBorder}" Margin="0,10,0,2"/>
+
+            <!-- ── Wall ──────────────────────────────────────────────────── -->
+            <TextBlock Text="WALL" Style="{StaticResource SectionHeader}"/>
+            <TextBlock Text="Thickness (cm):" Style="{StaticResource FieldLabel}"/>
+            <TextBox Name="WallThicknessTextBox" Style="{StaticResource MintTextBox}"/>
+
+            <!-- ── Column ────────────────────────────────────────────────── -->
+            <TextBlock Text="COLUMN" Style="{StaticResource SectionHeader}"/>
+            <TextBlock Text="Width (cm):" Style="{StaticResource FieldLabel}"/>
+            <TextBox Name="ColumnWidthTextBox" Style="{StaticResource MintTextBox}"/>
+            <TextBlock Text="Depth (cm):" Style="{StaticResource FieldLabel}"/>
+            <TextBox Name="ColumnDepthTextBox" Style="{StaticResource MintTextBox}"/>
+            <TextBlock Text="Diameter / circular (cm):" Style="{StaticResource FieldLabel}"/>
+            <TextBox Name="ColumnDiameterTextBox" Style="{StaticResource MintTextBox}"/>
+
+            <!-- ── Foundation Slab ───────────────────────────────────────── -->
+            <TextBlock Text="FOUNDATION SLAB" Style="{StaticResource SectionHeader}"/>
+            <TextBlock Text="Thickness (cm):" Style="{StaticResource FieldLabel}"/>
+            <TextBox Name="FoundationSlabThicknessTextBox" Style="{StaticResource MintTextBox}"/>
+
+            <!-- ── Roof ──────────────────────────────────────────────────── -->
+            <TextBlock Text="ROOF" Style="{StaticResource SectionHeader}"/>
+            <TextBlock Text="Thickness (cm):" Style="{StaticResource FieldLabel}"/>
+            <TextBox Name="RoofThicknessTextBox" Style="{StaticResource MintTextBox}"/>
+
+            <!-- ── Floor ─────────────────────────────────────────────────── -->
+            <TextBlock Text="FLOOR" Style="{StaticResource SectionHeader}"/>
+            <TextBlock Text="Thickness (cm):" Style="{StaticResource FieldLabel}"/>
+            <TextBox Name="FloorThicknessTextBox" Style="{StaticResource MintTextBox}"/>
+
+            <!-- Hint -->
+            <TextBlock Text="Leave a field empty to skip that element type."
+                       FontSize="10" Foreground="#888888" Margin="0,8,0,0"
+                       FontStyle="Italic"/>
+
+            <!-- ── Buttons ───────────────────────────────────────────────── -->
+            <Separator Background="{StaticResource MintBorder}" Margin="0,12,0,10"/>
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                <Button Content="OK" Width="75" Margin="5" Click="OkButton_Click"/>
-                <Button Content="Cancel" Width="75" Margin="5" Click="CancelButton_Click"/>
+                <Button Content="Cancel" Width="85"
+                        Style="{StaticResource SecondaryButton}"
+                        Margin="0,0,10,0"
+                        Click="CancelButton_Click"/>
+                <Button Content="Apply" Width="85"
+                        Style="{StaticResource PrimaryButton}"
+                        Click="OkButton_Click"/>
             </StackPanel>
+
         </StackPanel>
-    </Grid>
+    </Border>
 </Window>

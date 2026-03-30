@@ -1,30 +1,31 @@
-﻿using System;
+using System;
 using System.IO;
 using Newtonsoft.Json;
 
-namespace BIM2Print
+namespace ReBIM121
 {
     public class Settings
     {
         public bool DoNotShowPopup { get; set; }
 
-        private static string settingsFilePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "BIM2PrintSettings.json");
+        private static readonly string SettingsFilePath =
+            Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                "ReBIM121_Printables_Settings.json");
 
         public static Settings Load()
         {
-            if (File.Exists(settingsFilePath))
+            if (File.Exists(SettingsFilePath))
             {
-                return JsonConvert.DeserializeObject<Settings>(File.ReadAllText(settingsFilePath));
+                return JsonConvert.DeserializeObject<Settings>(
+                    File.ReadAllText(SettingsFilePath)) ?? new Settings();
             }
-            else
-            {
-                return new Settings();
-            }
+            return new Settings();
         }
 
         public void Save()
         {
-            File.WriteAllText(settingsFilePath, JsonConvert.SerializeObject(this));
+            File.WriteAllText(SettingsFilePath, JsonConvert.SerializeObject(this));
         }
     }
 }
